@@ -1539,7 +1539,7 @@ mark{background:rgba(200,168,75,.2);color:var(--gold);border-radius:2px;padding:
 <!-- DASHBOARD -->
 <div class="panel" id="panel-dash">
   <div class="kpi-row">
-    <div class="kpi c0"><div class="kpi-lbl">Toplam Gider</div><div class="kpi-val" id="k-total">$1,419,374.24</div><div class="kpi-sub" id="k-total-s">1380 islem</div></div>
+    <div class="kpi c0"><div class="kpi-lbl">Toplam Gider</div><div class="kpi-val" id="k-total">$1,566,195.60</div><div class="kpi-sub" id="k-total-s">1484 islem</div></div>
     <div class="kpi c1"><div class="kpi-lbl">✓ Check</div><div class="kpi-val" id="k-check">$841,382.42</div><div class="kpi-sub" id="k-check-s">602 islem · 59.3%</div></div>
     <div class="kpi c2"><div class="kpi-lbl">💳 Debit Kart</div><div class="kpi-val" id="k-debit">$161,041.03</div><div class="kpi-sub" id="k-debit-s">509 islem · 11.3%</div></div>
     <div class="kpi c3"><div class="kpi-lbl">🔴 Kredi Kart</div><div class="kpi-val" id="k-credit">$23,598.22</div><div class="kpi-sub" id="k-credit-s">101 islem · 1.7%</div></div>
@@ -1589,7 +1589,7 @@ mark{background:rgba(200,168,75,.2);color:var(--gold);border-radius:2px;padding:
 </select>
     <input class="inp" id="fl-q" placeholder="🔍 Firma veya not ara..." oninput="renderData()" data-has-listeners="true">
     <span style="font-size:10px;color:var(--text2);background:var(--s2);padding:4px 8px;border-radius:5px;white-space:nowrap">📊 Excel özet verisi — yeni girişler için 🧾 Faturalar sekmesini kullanın</span>
-    <span class="count-lbl" id="cnt">1380 kayit · $1,419,374.24</span>
+    <span class="count-lbl" id="cnt">1484 kayit · $1,566,195.60</span>
   </div>
   <div class="tbl-wrap">
     <table class="tbl">
@@ -1708,7 +1708,7 @@ mark{background:rgba(200,168,75,.2);color:var(--gold);border-radius:2px;padding:
 <!-- FATURALAR PANEL -->
 <div class="panel on" id="panel-inv">
   <div class="inv-kpi">
-    <div class="inv-kpi-card"><div class="ik-lbl">Toplam</div><div class="ik-val tot" id="iv-tot">$1,419,374.24</div><div class="ik-sub" id="iv-tot-s">1380 adet</div></div>
+    <div class="inv-kpi-card"><div class="ik-lbl">Toplam</div><div class="ik-val tot" id="iv-tot">$1,566,195.60</div><div class="ik-sub" id="iv-tot-s">1484 adet</div></div>
     <div class="inv-kpi-card"><div class="ik-lbl">🟡 Beklemede</div><div class="ik-val bek" id="iv-bek">$17,824.62</div><div class="ik-sub" id="iv-bek-s">12 adet</div></div>
     <div class="inv-kpi-card"><div class="ik-lbl">✅ Ödendi</div><div class="ik-val ode" id="iv-ode">$1,400,153.23</div><div class="ik-sub" id="iv-ode-s">1363 adet</div></div>
     <div class="inv-kpi-card"><div class="ik-lbl">🔵 Alındı</div><div class="ik-val ali" id="iv-ali">$1,396.39</div><div class="ik-sub" id="iv-ali-s">5 adet</div></div>
@@ -1720,7 +1720,7 @@ mark{background:rgba(200,168,75,.2);color:var(--gold);border-radius:2px;padding:
     <select class="sel" id="if-dur" onchange="renderInv()"><option value="">Tüm Durumlar</option><option value="BEK">🟡 Beklemede</option><option value="ODE">✅ Ödendi</option><option value="ALI">🔵 Alındı</option></select>
     <input class="inp" id="if-q" placeholder="Firma ara..." oninput="renderInv()" data-has-listeners="true">
     <button class="btn-primary" onclick="openInvModal()" style="margin-left:auto">+ Yeni Fatura</button>
-    <span class="count-lbl" id="if-cnt">1380 kayit · $1,419,374.24</span>
+    <span class="count-lbl" id="if-cnt">1484 kayit · $1,566,195.60</span>
   </div>
   <div class="tbl-wrap">
     <table class="inv-tbl">
@@ -2319,7 +2319,7 @@ function addMissingDefaults(){
       invNextId=Math.max.apply(null,invs.map(function(e){return e.id||0;}))+1;
       localStorage.setItem('addr_master_inv',JSON.stringify(invs));
       localStorage.setItem('addr_master_nid',String(invNextId));
-      try{toast(add.length+' yeni kayit eklendi');}catch(x){}
+      try{renderInv();}catch(x){} try{renderData();}catch(x){} try{renderDash();}catch(x){} try{toast(add.length+' yeni kayit eklendi');}catch(x){}
     }
     localStorage.setItem('addr_mig_1484','1');
   }catch(e){}
